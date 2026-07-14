@@ -1,19 +1,14 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-function Sidebar({ navigateTo }) {
+function Sidebar() {
+  const navigate = useNavigate();
+
   return (
     <aside className="custom-sidebar">
-      <div className="sidebar-menu">
-        <div className="sidebar-item" onClick={() => navigateTo('home')}>
-          🏠 Dashboard Home
-        </div>
-        <div className="sidebar-item" onClick={() => navigateTo('register')}>
-          📝 Student Register
-        </div>
-        <div className="sidebar-item" onClick={() => navigateTo('login')}>
-          🔑 Student Login
-        </div>
-      </div>
+      <div className="sidebar-item" onClick={() => navigate('/')}>🏠 Dashboard Home</div>
+      <div className="sidebar-item" onClick={() => navigate('/register')}>📝 Register Student</div>
+      <div className="sidebar-item" onClick={() => navigate('/login')}>🔑 Login Portal</div>
     </aside>
   );
 }

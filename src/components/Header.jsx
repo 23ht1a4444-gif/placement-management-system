@@ -1,27 +1,26 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-function Header({ navigateTo, isLoggedIn, onLogout, user }) {
+function Header({ isLoggedIn, onLogout, user }) {
+  const navigate = useNavigate();
+
   return (
     <header className="custom-header">
-      <div className="logo" onClick={() => navigateTo('home')}>
-        🎓 JobPortal
+      <div className="logo" style={{ fontWeight: 'bold', cursor: 'pointer' }} onClick={() => navigate('/')}>
+        🎓 Placement Cell
       </div>
-      <nav className="nav-links">
-        <button onClick={() => navigateTo('home')}>Home</button>
-        
-        {/* Day-42: Logical && Operator formatting */}
-        {!isLoggedIn && (
+      <nav style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+        <button onClick={() => navigate('/')}>Dashboard</button>
+        {!isLoggedIn ? (
           <>
-            <button onClick={() => navigateTo('login')}>Login</button>
-            <button onClick={() => navigateTo('register')} className="btn-nav-primary">Register</button>
+            <button onClick={() => navigate('/login')}>Login</button>
+            <button onClick={() => navigate('/register')} style={{ background: '#4f46e5', color: 'white', padding: '8px 12px' }}>Register</button>
           </>
-        )}
-
-        {isLoggedIn && (
-          <div className="user-profile-zone">
-            <span className="welcome-user">Hi, {user?.fullName}</span>
-            <button onClick={onLogout} className="btn-logout">Logout</button>
-          </div>
+        ) : (
+          <>
+            <span>Welcome, <b>{user?.fullName}</b></span>
+            <button onClick={onLogout}>Logout</button>
+          </>
         )}
       </nav>
     </header>
@@ -29,4 +28,3 @@ function Header({ navigateTo, isLoggedIn, onLogout, user }) {
 }
 
 export default Header;
-   
